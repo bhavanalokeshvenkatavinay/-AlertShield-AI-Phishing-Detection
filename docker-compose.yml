@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  # MySQL 8 Database Service
+  mysql:
+    image: mysql:8.0
+    container_name: alertshield_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: alertshield_db
+      MYSQL_USER: alertshield
+      MYSQL_PASSWORD: alertshield_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  # FastAPI Backend Service
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: alertshield_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=mysql+pymysql://alertshield:alertshield_password@mysql:3306/alertshield_db
+      - SECRET_KEY=alertshield_super_secret_production_key_2026
+    depends_on:
+      - mysql
+
+  # React 19 Frontend Dashboard Service
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: alertshield_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:

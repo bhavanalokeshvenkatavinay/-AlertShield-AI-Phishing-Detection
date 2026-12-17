@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ALERTSHIELD Chrome Extension</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header matching blueprint -->
+  <div class="header">
+    <div class="logo-area">
+      <div class="chrome-icon">🛡️</div>
+      <div class="title-group">
+        <span class="title">ALERTSHIELD</span>
+        <span class="subtitle">Chrome Extension</span>
+      </div>
+    </div>
+    <button id="btnClose" class="close-btn" title="Close">✕</button>
+  </div>
+
+  <!-- Loading State -->
+  <div id="loading" class="loading-box">
+    <div class="spinner"></div>
+    <p>Analyzing with XGBoost & Threat Feeds...</p>
+  </div>
+
+  <!-- Result Container Matching Blueprint -->
+  <div id="resultContainer" class="hidden">
+    <!-- Main Status Card (Green / Red) -->
+    <div id="statusCard" class="status-card safe">
+      <div id="statusIcon" class="shield-badge">🛡️</div>
+      <h2 id="statusTitle">Safe Website</h2>
+      <p id="statusDesc">This website looks safe to use.</p>
+    </div>
+
+    <!-- Details Rows -->
+    <div class="details-card">
+      <div class="detail-row">
+        <span class="label">Risk Score:</span>
+        <span id="riskScoreVal" class="value safe-val">12 / 100</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">HTTPS:</span>
+        <span id="httpsVal" class="value text-success">✓ Enabled</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Threat Intel:</span>
+        <span id="threatVal" class="value text-muted">No threats found</span>
+      </div>
+    </div>
+
+    <!-- Action Button -->
+    <button id="btnViewReport" class="btn-full-report">
+      View Full Report
+    </button>
+
+    <!-- Bottom Icon Navigation -->
+    <div class="bottom-nav">
+      <button id="navScan" class="nav-item active">
+        <span class="nav-icon">🔍</span>
+        <span>Scan Page</span>
+      </button>
+      <button id="navHistory" class="nav-item">
+        <span class="nav-icon">🕒</span>
+        <span>History</span>
+      </button>
+      <button id="navSettings" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
